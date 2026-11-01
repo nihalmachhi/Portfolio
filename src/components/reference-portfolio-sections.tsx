@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { referenceExperience, referencePosts, referenceProjects } from "@/data/reference-portfolio";
-import ProjectFlowDiagram, { type ProjectDiagramKind } from "@/components/project-flow-diagram";
-
+import Image from "next/image";
+import { useState } from "react";
+import {
+  referenceExperience,
+  referencePosts,
+} from "@/data/reference-portfolio";
 export function DotDivider() {
   return (
     <div className="ref-dots" aria-hidden="true">
@@ -20,8 +23,14 @@ export function WritingRows() {
   return (
     <>
       {referencePosts.map((post) => (
-        <Link className="ref-line ref-line-link" href={`/blogs/${post.slug}`} key={post.slug}>
-          <span><b>{post.title}</b></span>
+        <Link
+          className="ref-line ref-line-link"
+          href={`/blogs/${post.slug}`}
+          key={post.slug}
+        >
+          <span>
+            <b>{post.title}</b>
+          </span>
           <time className="ref-date">{post.date}</time>
         </Link>
       ))}
@@ -29,38 +38,100 @@ export function WritingRows() {
   );
 }
 
+const projects = [
+  { name: "MeshShield", repo: "MeshShield", category: "AI", description: "Offline payment risk simulator using synthetic events.", icon: "site/public/favicon.png" },
+  { name: "SentinelMesh", repo: "SentinelMesh", category: "AI", description: "Evidence-linked investigation for suspicious network activity." },
+  { name: "TraceForge", repo: "TraceForge", category: "AI", description: "Agent traces, prompt evaluations, and regression checks." },
+  { name: "CipherScope", repo: "CipherScope", category: "Backend", description: "Encrypted traffic metadata analysis from packet captures." },
+  { name: "GhostNet", repo: "GhostNet", category: "Backend", description: "Contained decoy services for defensive security telemetry." },
+  { name: "ProtoMind", repo: "ProtoMind", category: "Backend", description: "Protocol discovery and structure inference from captures." },
+  { name: "ChangeShield", repo: "ChangeShield", category: "DevOps", description: "Network topology change and reachability review." },
+  { name: "ReplayNet", repo: "ReplayNet", category: "DevOps", description: "Deterministic regression replay for network incidents." },
+  { name: "RouteSentinel", repo: "RouteSentinel", category: "DevOps", description: "Offline BGP route checks against protected prefixes." },
+  { name: "MeshCompute", repo: "MeshCompute", category: "ML", description: "Durable distributed jobs processed by independent workers." },
+  { name: "RouteMesh", repo: "RouteMesh", category: "ML", description: "Observable reverse proxy with health-aware routing." },
+  { name: "SyncMesh", repo: "SyncMesh", category: "ML", description: "Offline-first inventory replication across connected nodes." },
+  { name: "AgentGate", repo: "AgentGate", category: "Software", description: "Policy checks and audit logs for AI agent payments." },
+  { name: "DPI-Engine", repo: "Deep-Packet-Inspection-DPI-Engine", category: "Software", description: "Protocol metadata inspection and filtering for PCAP files." },
+  { name: "MeshPay", repo: "MeshPay", category: "Software", description: "Encrypted offline payment packets relayed through a mesh." },
+  { name: "OpenHunt", repo: "openhunt", category: "Software", description: "Public job listings filtered into a human-reviewed digest." },
+  { name: "Relay", repo: "Relay", category: "Software", description: "Support case retrieval and auditable response recommendations." },
+  { name: "TrackitNow", repo: "TrackitNow", category: "Software", description: "Task and habit tracking with streaks and progress views." },
+] as const;
+
+function ProjectShowcase() {
+  return (
+    <div className="ref-work-grid">
+      {projects.map((project) => {
+        const icon =
+          "icon" in project ? project.icon : "assets/readme-icon.png";
+        return (
+          <a
+            className="ref-work-card"
+            href={`https://github.com/nihalmachhi/${project.repo}`}
+            key={project.name}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${project.name} on GitHub`}
+          >
+            <span className="ref-project-icon-wrap" data-tooltip={project.name}>
+              <Image
+                className="ref-project-icon-image"
+                src={`https://raw.githubusercontent.com/nihalmachhi/${project.repo}/main/${icon}`}
+                alt=""
+                width={76}
+                height={76}
+                sizes="(max-width: 520px) 64px, 76px"
+              />
+            </span>
+            <b>{project.name}</b>
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 export function HomeTab() {
   return (
     <section className="ref-page" aria-label="Home">
       <div className="ref-copy">
-        <p>I&apos;m a software engineer and a third-year CSE (AI/ML) student at Parul University in Vadodara. Since late 2025 I&apos;ve been freelancing, and I&apos;ve shipped 6+ web apps for clients, from requirements all the way to production.</p>
-        <p>Most of my work is React on the front and FastAPI with PostgreSQL behind it. On the side I like going lower level, so I&apos;ve built a multithreaded packet inspection engine and an offline payment protocol just to understand how networks and money actually move.</p>
-        <p>Outside of building, I solve DSA problems (500+ on LeetCode, contest rating 1700+) and join hackathons. I was runner-up at KananHack 2026.</p>
-        <p>Always open to internship conversations and interesting projects. <a href="mailto:nihalmachhi11@gmail.com">Say hello</a> or find me on <a href="https://github.com/nihalmachhi">GitHub</a> or <a href="https://linkedin.com/in/nihalmachhi">LinkedIn</a>.</p>
+        <p>
+          I&apos;m a software engineer and a third-year CSE (AI/ML) student at
+          Parul University in Vadodara. Since late 2025 I&apos;ve been
+          freelancing, and I&apos;ve shipped 6+ web apps for clients, from
+          requirements all the way to production.
+        </p>
+        <p>
+          Most of my work is React on the front and FastAPI with PostgreSQL
+          behind it. On the side I like going lower level, so I&apos;ve built a
+          multithreaded packet inspection engine and an offline payment protocol
+          just to understand how networks and money actually move.
+        </p>
+        <p>
+          Outside of building, I solve DSA problems (500+ on LeetCode, contest
+          rating 1700+) and join hackathons. I was runner-up at KananHack 2026.
+        </p>
+        <p>
+          Always open to internship conversations and interesting projects.{" "}
+          <a href="mailto:nihalmachhi11@gmail.com">Say hello</a> or find me on{" "}
+          <a href="https://github.com/nihalmachhi">GitHub</a> or{" "}
+          <a href="https://linkedin.com/in/nihalmachhi">LinkedIn</a>.
+        </p>
       </div>
 
       <DotDivider />
       <SectionLabel>Work</SectionLabel>
-      <div className="ref-work-list">
-        {referenceProjects.map((project, index) => (
-          <div className="ref-work-row" key={project.name}>
-            <span className={`ref-project-icon ref-project-icon-${index}`}>{project.name[0]}</span>
-            <b>{project.name}</b><span className="ref-slash">/</span>
-            <span className="ref-muted">{[
-              "Job postings digest from 3 ATS APIs",
-              "Multithreaded packet inspection engine",
-              "Offline UPI-style payments over a mesh",
-              "Safety gate for AI agent payments",
-            ][index]}</span>
-          </div>
-        ))}
-      </div>
+      <ProjectShowcase />
 
       <DotDivider />
       <SectionLabel>Experience</SectionLabel>
       {referenceExperience.map((item) => (
         <div className="ref-line" key={item.title}>
-          <span><b>{item.title}</b><span className="ref-muted"> &nbsp;{item.org}</span></span>
+          <span>
+            <b>{item.title}</b>
+            <span className="ref-muted"> &nbsp;{item.org}</span>
+          </span>
           <time className="ref-date">{item.period}</time>
         </div>
       ))}
@@ -72,91 +143,69 @@ export function HomeTab() {
   );
 }
 
-const projectDetails: Record<string, {
-  description: string;
-  kind: ProjectDiagramKind;
-  stats: [string, string][];
-  href: string;
-  demo?: string;
-}> = {
-  "DPI-Engine": {
-    description: "A multithreaded engine that reads PCAP traffic, identifies apps in each flow, then allows or blocks traffic by rule.",
-    kind: "dpi",
-    stats: [["10K+", "packets / sec"], ["50+", "PCAP flows"], ["34", "tests"]],
-    href: "https://github.com/nihalmachhi/Deep-Packet-Inspection-DPI-Engine",
-  },
-  MeshPay: {
-    description: "UPI-style payments that work offline. Devices relay encrypted packets until one reaches a bridge that records the payment.",
-    kind: "meshpay",
-    stats: [["5", "device mesh"], ["100%", "replays blocked"], ["20+", "tests"]],
-    href: "https://github.com/nihalmachhi/MeshPay",
-  },
-  AgentGate: {
-    description: "A policy gate between an LLM shopping agent and Razorpay. Every API call is checked, and every decision is written to an audit log.",
-    kind: "agentgate",
-    stats: [["3", "policies"], ["2", "recovery tools"], ["6", "audit fields"]],
-    href: "https://github.com/nihalmachhi",
-  },
-  OpenHunt: {
-    description: "Collects public job postings, filters out noise, optionally scores matches with an LLM, and builds a weekday digest for review.",
-    kind: "openhunt",
-    stats: [["3", "ATS APIs"], ["0", "manual first pass"]],
-    href: "https://github.com/nihalmachhi",
-  },
-  TrackitNow: {
-    description: "A task and habit tracker where completed tasks build streaks, points, badges, and a GitHub-style activity graph, with friends and chat alongside.",
-    kind: "trackitnow",
-    stats: [["7", "tables"], ["6", "API areas"], ["Streaks", "from completed tasks"]],
-    href: "https://github.com/nihalmachhi/TrackitNow",
-    demo: "https://trackitnow.vercel.app",
-  },
-};
+type ProjectCategory = "All" | "AI" | "Backend" | "DevOps" | "ML" | "Software";
 
-const projectDisplayOrder = ["DPI-Engine", "MeshPay", "AgentGate", "OpenHunt", "TrackitNow"];
-const trackItNowProject = {
-  name: "TrackitNow",
-  period: "",
-  stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Tailwind"],
-  bullets: [],
-};
+const projectFilters: { label: string; category: ProjectCategory; count: number }[] = [
+  { label: "All", category: "All", count: 18 },
+  { label: "AI", category: "AI", count: 3 },
+  { label: "Backend", category: "Backend", count: 3 },
+  { label: "DevOps", category: "DevOps", count: 3 },
+  { label: "ML", category: "ML", count: 3 },
+  { label: "Software", category: "Software", count: 6 },
+];
 
 export function ProjectsTab() {
-  const projects = projectDisplayOrder
-    .map((name) => name === "TrackitNow"
-      ? trackItNowProject
-      : referenceProjects.find((project) => project.name === name))
-    .filter((project): project is (typeof referenceProjects)[number] => Boolean(project));
-
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const visibleProjects = activeCategory === "All"
+    ? projects
+    : projects.filter((project) => project.category === activeCategory);
   return (
     <section className="ref-page ref-projects-page" aria-label="Projects">
-      <h2 className="ref-projects-title">Things I&apos;ve <i>built</i></h2>
-      <p className="ref-projects-intro">Five projects, drawn the way they actually work. Each diagram shows how data moves through the system.</p>
-      {projects.map((project, index) => {
-        const details = projectDetails[project.name];
-        return (
-          <article className="ref-project-card" key={project.name}>
-            {index > 0 && <DotDivider />}
-            <div className="ref-project-heading">
-              <h3>{project.name}</h3>
-              {project.period && <time className="ref-date">{project.period.replace(".", ". ")}</time>}
-            </div>
-            <p className="ref-project-summary">{details.description}</p>
-            <ProjectFlowDiagram kind={details.kind} label={project.name} />
-            <div className="ref-project-stats">
-              {details.stats.map(([value, label]) => (
-                <div className="ref-project-stat" key={label}>
-                  <b>{value}</b><span>{label}</span>
-                </div>
-              ))}
-            </div>
-            <p className="ref-project-stack">{project.stack.join(" · ")}</p>
-            <a className="ref-project-link" href={details.href} target="_blank" rel="noreferrer">View on GitHub →</a>
-            {details.demo && <a className="ref-project-link ref-project-demo" href={details.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}
-          </article>
-        );
-      })}
-      <DotDivider />
-      <p className="ref-projects-more">More on <a href="https://github.com/nihalmachhi" target="_blank" rel="noreferrer">GitHub</a></p>
+      <div className="ref-project-filters" role="group" aria-label="Filter projects by engineering area">
+        {projectFilters.map((filter) => (
+          <button
+            className={activeCategory === filter.category ? "ref-project-filter is-active" : "ref-project-filter"}
+            key={filter.category}
+            type="button"
+            aria-pressed={activeCategory === filter.category}
+            onClick={() => setActiveCategory(filter.category)}
+          >
+            {filter.label}<span>{filter.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <SectionLabel>Project details</SectionLabel>
+      <div className="ref-project-overview-list">
+        {visibleProjects.map((project) => {
+          const icon = "icon" in project ? project.icon : "assets/readme-icon.png";
+          return (
+            <a
+              className="ref-project-overview-row"
+              href={`https://github.com/nihalmachhi/${project.repo}`}
+              key={project.name}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${project.name} on GitHub`}
+            >
+              <span className="ref-project-icon-wrap">
+                <Image
+                  className="ref-project-overview-icon"
+                  src={`https://raw.githubusercontent.com/nihalmachhi/${project.repo}/main/${icon}`}
+                  alt=""
+                  width={44}
+                  height={44}
+                  sizes="44px"
+                />
+              </span>
+              <b>{project.name}</b>
+              <span className="ref-slash">/</span>
+              <span className="ref-project-overview-description">{project.description}</span>
+              <span className="ref-project-overview-category">{project.category}</span>
+            </a>
+          );
+        })}
+      </div>
     </section>
   );
 }
@@ -164,8 +213,12 @@ export function ProjectsTab() {
 export function WritingTab() {
   return (
     <section className="ref-page" aria-label="Writing">
-      <p className="ref-intro">Notes on engineering, design, and learning in public.</p>
-      <div className="ref-writing-list"><WritingRows /></div>
+      <p className="ref-intro">
+        Notes on engineering, design, and learning in public.
+      </p>
+      <div className="ref-writing-list">
+        <WritingRows />
+      </div>
     </section>
   );
 }
