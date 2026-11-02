@@ -97,26 +97,29 @@ export function HomeTab() {
     <section className="ref-page" aria-label="Home">
       <div className="ref-copy">
         <p>
-          I&apos;m a software engineer and a third-year CSE (AI/ML) student at
-          Parul University in Vadodara. Since late 2025 I&apos;ve been
-          freelancing, and I&apos;ve shipped 6+ web apps for clients, from
-          requirements all the way to production.
+          I&apos;m a software engineer and third-year CSE (AI/ML) student at
+          Parul University, Vadodara. I like building where machine learning,
+          AI, networking and full-stack engineering meet, and I learn most by
+          making the pieces work together end to end.
         </p>
         <p>
-          Most of my work is React on the front and FastAPI with PostgreSQL
-          behind it. On the side I like going lower level, so I&apos;ve built a
-          multithreaded packet inspection engine and an offline payment protocol
-          just to understand how networks and money actually move.
+          That curiosity has produced 18 projects so far, including a
+          multithreaded packet-inspection engine, an offline UPI payment
+          protocol, an encrypted-traffic analyser and a honeypot lab.
         </p>
         <p>
-          Outside of building, I solve DSA problems (500+ on LeetCode, contest
-          rating 1700+) and join hackathons. I was runner-up at KananHack 2026.
+          I also solve problems competitively. I&apos;m a LeetCode Knight
+          (contest rating 2066, top 1.86%), a HackerRank 4★ problem solver with
+          3★ in Java, and I&apos;ve solved 600+ problems across platforms. I was
+          runner-up at KananHack 2026.
         </p>
         <p>
-          Always open to internship conversations and interesting projects.{" "}
-          <a href="mailto:nihalmachhi11@gmail.com">Say hello</a> or find me on{" "}
-          <a href="https://github.com/nihalmachhi">GitHub</a> or{" "}
-          <a href="https://linkedin.com/in/nihalmachhi">LinkedIn</a>.
+          Open to internships and interesting projects. {" "}
+          <a href="mailto:nihalmachhi11@gmail.com">Say hello</a>, or find me on{" "}
+          <a href="https://github.com/nihalmachhi">GitHub</a>{" "}
+          <span className="ref-nowrap">
+            or <a href="https://linkedin.com/in/nihalmachhi">LinkedIn</a>.
+          </span>
         </p>
       </div>
 

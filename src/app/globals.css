@@ -79,7 +79,7 @@ body {
   min-height: 100vh;
   padding: 54px 20px 40px;
   margin: 0 auto;
-  max-width: 680px;
+  max-width: 850px;
   background: transparent;
   color: var(--ref-fg);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
@@ -146,6 +146,9 @@ body {
 .ref-theme-toggle { display: flex; margin-left: auto; padding: 4px; }
 .ref-page { display: block; }
 .ref-copy p, .ref-intro, .ref-page > p { margin: 0 0 20px; text-align: justify; }
+.ref-copy p { margin-bottom: 16px; text-align: justify; line-height: 1.72; text-wrap: pretty; }
+.ref-copy p:last-child { margin-bottom: 0; }
+.ref-nowrap { white-space: nowrap; }
 .ref-copy a, .ref-more {
   color: var(--ref-fg);
   border-bottom: 1px solid var(--ref-line);
