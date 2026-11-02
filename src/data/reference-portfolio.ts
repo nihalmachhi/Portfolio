@@ -55,7 +55,6 @@ export const referenceProjects: ReferenceProject[] = [
 ];
 
 export const referenceExperience = [
-  { title: "Freelance Software Engineer", org: "Self-Employed", period: "Nov.2025 – Now" },
   { title: "Placement Coordinator Intern", org: "Parul University", period: "Aug.2024 – May.2025" },
 ];
 
