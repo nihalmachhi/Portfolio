@@ -221,15 +221,15 @@ export const education: Education[] = [
 
 export const experiences: Experience[] = [
   {
-    title: "Placement Coordinator Intern",
-    org: "Parul University",
-    period: "Aug 2024 – May 2025",
-    location: "Vadodara, GJ (On-Site)",
+    title: "Open Source Contributor",
+    org: "JUSPAY",
+    period: "Nov 2028 – Nov 2028",
+    location: "Remote",
     status: "Completed",
     bullets: [
-      "Coordinated 20+ recruitment drives by managing student-company data and placement workflows.",
-      "Collaborated with 15+ recruiters and placement teams, supporting 80+ student placements.",
-      "Maintained and updated placement databases, ensuring accurate student and recruiter records.",
+      "> Engineered robust error handling for OpenAI-compatible SSE streams by detecting truncated responses, upstream error frames, and `nish_reason: error, preventing incomplete AI responses from being incorrectly treated as successful completions.",
+      "> Improved streaming reliability across 10+ OpenAI-compatible provider integrations, including OpenAI, Azure OpenAI, OpenRouter, LiteLLM, and Ollama, by implementing explicit stream-completion validation and structured, non-retriable errors",
+      "> Strengthened regression coverage by developing automated tests for successful, truncated, and errored SSE scenarios; successfully passed all 27 CI checks and merged PR #2180 into Juspay's release branch, shipping the x in NeuroLink v13.12.6",
     ],
   },
 ];
