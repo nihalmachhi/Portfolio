@@ -130,12 +130,17 @@ export function HomeTab() {
       <DotDivider />
       <SectionLabel>Experience</SectionLabel>
       {referenceExperience.map((item) => (
-        <div className="ref-line" key={item.title}>
-          <span>
-            <b>{item.title}</b>
-            <span className="ref-muted"> &nbsp;{item.org}</span>
-          </span>
-          <time className="ref-date">{item.period}</time>
+        <div className="ref-experience" key={item.title}>
+          <div className="ref-line">
+            <span>
+              <b>{item.title}</b>
+              <span className="ref-muted"> &nbsp;{item.org}</span>
+            </span>
+            <time className="ref-date">{item.period}</time>
+          </div>
+          <ul className="ref-experience-bullets">
+            {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+          </ul>
         </div>
       ))}
 

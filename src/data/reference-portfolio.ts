@@ -55,7 +55,16 @@ export const referenceProjects: ReferenceProject[] = [
 ];
 
 export const referenceExperience = [
-  { title: "Placement Coordinator Intern", org: "Parul University", period: "Aug.2024 – May.2025" },
+  {
+    title: "Open-Source Contributor",
+    org: "Juspay NeuroLink",
+    period: "Nov.2026 – Nov.2026",
+    bullets: [
+      'Added robust handling for truncated OpenAI-compatible SSE streams, upstream error frames, and `finish_reason: "error"` so incomplete AI responses are reported as failures.',
+      "Improved streaming reliability across 10+ providers, including OpenAI, Azure OpenAI, OpenRouter, LiteLLM, and Ollama, with explicit completion validation and structured non-retriable errors.",
+      "Added regression tests for successful, truncated, and errored streams; passed all 27 CI checks and merged PR #2180 into Juspay's release branch. The fix shipped in NeuroLink v13.12.6.",
+    ],
+  },
 ];
 
 export const referencePosts: ReferencePost[] = [

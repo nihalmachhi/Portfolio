@@ -242,6 +242,8 @@ body {
   padding: 5px 0;
 }
 .ref-line b { font-weight: 600; }
+.ref-experience-bullets { margin: 8px 0 16px; padding-left: 20px; line-height: 1.72; list-style: disc; text-align: justify; text-wrap: pretty; }
+.ref-experience-bullets li + li { margin-top: 7px; }
 .ref-date {
   flex: none;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
