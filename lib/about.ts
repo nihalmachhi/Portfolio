@@ -1,0 +1,70 @@
+export const about = {
+  profile: {
+    name: "Nihal Machhi",
+    roleAndExperience: "Open-Source Contributor · ~1 year",
+    bio: "I love exploring where design and technology come together, turning ideas into digital experiences that are easy to use, meaningful to people, and create real value for businesses.",
+    current: "Open to internships. Based in India.",
+    image: "/nihalmachhi.webp",
+  },
+  journey: [
+    {
+      date: "Oct 2026 – Dec 2026",
+      name: "Juspay NeuroLink",
+      link: "https://github.com/juspay/neurolink/pull/2180",
+      linkLabel: "View pull request",
+      role: "Open Source Contributor",
+      description: "Submitted a fix so cut-off or failed AI response streams raise an error instead of looking complete, and added tests for it.",
+    },
+    {
+      date: "Aug 2024 – Apr 2025",
+      name: "Parul Polytechnic Institute (PPI)",
+      link: null,
+      linkLabel: null,
+      role: "Placement Coordinator",
+      description: "Handled placement data and managed campus drives while studying for my diploma.",
+    },
+  ],
+  hackathons: [
+    {
+      category: "Buildathon",
+      title: "Razorpay Buildathon",
+      description: "Participated in the Razorpay Buildathon.",
+      link: "https://razorpay.com/buildathon/",
+      linkLabel: "Event details",
+    },
+    {
+      category: "University Hackathon",
+      title: "Odoo × Parul University",
+      description: "Participated in the Odoo × Parul University hackathon.",
+      link: "https://hackathon.odoo.com/event/odoo-x-parul-25/register",
+      linkLabel: "Event details",
+    },
+    {
+      category: "Kanan × Parul University · 2026",
+      title: "KananHack 2026",
+      description: "Runner-up among 24 competing teams in a 24–48-hour sprint.",
+      link: null,
+      linkLabel: null,
+    },
+  ],
+  art: ["You are not You", "Embrace Chaos", "Breathe", "Imperfection"],
+  beyond: [
+    { slug: "vagabond", title: "Vagabond", image: "/anime/vagabond.jpg", line: "A quiet walk along the long road." },
+    { slug: "vinland-saga", title: "Vinland Saga", image: "/anime/vinland-saga.jpg", line: "Finding a life beyond revenge." },
+    { slug: "one-piece", title: "One Piece", image: "/anime/one-piece.jpg", line: "The sea always leaves room for a dream." },
+    { slug: "naruto", title: "Naruto", image: "/anime/naruto.jpg", line: "Keep moving, even when the road is hard." },
+    { slug: "bleach", title: "Bleach", image: "/anime/bleach.jpg", line: "A little courage can change everything." },
+    { slug: "dragon-ball", title: "Dragon Ball", image: "/anime/dragon-ball.jpg", line: "There is always another horizon." },
+    { slug: "horimiya", title: "Horimiya", image: "/anime/horimiya.jpg", line: "The smallest moments stay with us." },
+  ],
+  certifications: [
+    {
+      label: "Certification · AI",
+      title: "Claude Code in Action",
+      description: "Course completion certificate from Anthropic Academy, issued March 21, 2026.",
+      image: "/certificates/claude-code-in-action.png",
+      url: "https://verify.skilljar.com/c/vuk2um5cthsg",
+    },
+  ],
+  featuredOn: [] as { label: string; url: string }[],
+};
