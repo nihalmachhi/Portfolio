@@ -64,7 +64,7 @@ scripts/             Local asset processing scripts
 
 ## Updating content
 
-Edit the relevant file in `lib/` to change portfolio text and metadata. Keep images in `public/` and reference them with local paths such as `/work/meshcompute-sky-stall.webp`. Manga entries are defined in `lib/manga.ts`; the shelf uses neutral SVG title cards rather than manga cover artwork. Project case studies are defined in `lib/projects.ts`.
+Edit the relevant file in `lib/` to change portfolio text and metadata. Keep images in `public/` and reference them with local paths such as `/work/meshcompute-sky-stall.webp`. Manga entries are defined in `lib/manga.ts`; the shelf uses the licensed cover images in `public/manga/`. Project case studies are defined in `lib/projects.ts`.
 
 ## Vercel Analytics
 

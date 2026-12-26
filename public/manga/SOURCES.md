@@ -1,3 +1,3 @@
-# Manga shelf artwork
+# Manga cover sources
 
-The portfolio uses the neutral, text-only SVG title cards in this folder. Manga cover artwork is not included in the deployed site.
+The manga shelf uses locally stored cover photos supplied for this portfolio with permission to publish.

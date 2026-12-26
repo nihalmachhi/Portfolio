@@ -55,7 +55,7 @@ export default function MangaShelf() {
           animate={{ x: offset * 244, y: index === selected ? -16 : 0, rotateY: offset === 0 ? 0 : offset < 0 ? 8 : -8, scale: 1, opacity: visible ? 1 : 0 }}
           whileHover={index === selected && !reduce ? { rotateY: -4, rotateX: 2 } : undefined} transition={spring}>
           <span aria-hidden className="absolute inset-0 overflow-hidden bg-[#f3ead7] shadow-[0_17px_24px_rgba(0,0,0,.22)]" style={{ transform: "translateZ(8px)" }}>
-            <Image src={`/manga/${book.slug}.svg`} alt="" fill sizes="232px" className="object-cover" priority={index < 2} unoptimized />
+            <Image src={`/manga/${book.slug}.webp`} alt={`${book.title}, volume 1 cover`} fill sizes="232px" className="object-cover" priority={index < 2} unoptimized />
           </span>
           <span aria-hidden className={`absolute inset-y-0 left-0 w-[18px] bg-[#332b24] ${side === "spine" ? "opacity-100" : "opacity-40"}`} style={{ transform: "rotateY(-90deg) translateZ(9px)" }} />
           <span aria-hidden className={`absolute inset-y-0 right-0 w-[18px] bg-[repeating-linear-gradient(0deg,#f4eddd_0px,#f4eddd_2px,#d9d0bd_3px)] ${side === "pages" ? "opacity-100" : "opacity-70"}`} style={{ transform: "rotateY(90deg) translateZ(9px)" }} />
